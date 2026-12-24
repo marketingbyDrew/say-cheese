@@ -25,7 +25,7 @@ main{min-height:100svh;display:grid;place-content:center;justify-items:center;ga
 #mail::after{content:"";position:absolute;inset:0;background:url(wear.webp) 50% 0/100% 200%;pointer-events:none}
 #mail>*{position:absolute}
 .from{left:5cqw;top:4.5cqw;color:var(--b);font-weight:800;font-size:4.2cqw;line-height:1.05}
-.stamp{right:5cqw;top:4.5cqw;border:.5cqw solid var(--k);padding:1.4cqw 2cqw;text-align:center;font-size:2.9cqw;line-height:1.15}
+.stamp{right:4.5cqw;top:4cqw;width:20cqw}.stamp img{display:block;width:100%;transform:rotate(2deg);filter:drop-shadow(0 .3cqw .4cqw #0006)}.stamp svg{position:absolute;right:14cqw;top:-1.2cqw;width:25cqw;overflow:visible;mix-blend-mode:multiply;transform:rotate(-3deg)}
 .sale{left:4cqw;top:17cqw;font:400 17.5cqw/.8 'Alfa Slab One',serif;color:var(--b);-webkit-text-stroke:1.6cqw var(--k);paint-order:stroke fill;letter-spacing:-.02em}
 .sale i{display:block;font:400 9.5cqw/1 'Kaushan Script',cursive;color:#fff;-webkit-text-stroke:1.3cqw var(--k);transform:rotate(-5deg);margin:0 0 0 6cqw;letter-spacing:0}
 .to{right:5cqw;bottom:14.5cqw;width:34cqw;background:var(--w);border:.5cqw solid var(--k);padding:2.2cqw 2.6cqw;font-size:3.5cqw;line-height:1.2;transform:rotate(1.5deg)}
@@ -55,7 +55,7 @@ main{min-height:100svh;display:grid;place-content:center;justify-items:center;ga
   <div id="hole"></div>
   <button class="h" id="strip" aria-label="Cut out the coupon"><img src="fly.jpg" alt=""></button>
   <div id="sc"><svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="#17171c" stroke-width="3"><g class="a"><path d="M33 17 20 17 10 23" stroke="#fff" stroke-width="6"/><path d="M33 17 20 17 10 23"/><circle cx="6" cy="25" r="4.5" stroke="#c9202b"/></g><g class="z"><path d="M33 17 20 17 10 11"/><circle cx="6" cy="9" r="4.5" stroke="#c9202b"/></g></svg></div>
-  <button id="mail" aria-label="Open the flyer addressed to Mom"><span class="from">The Roberts Family<br>Portrait Event</span><span class="stamp">POSTAGE<br>PAID BY<br>DREW</span><span class="sale">OPEN<i>me, Mom!</i></span><span class="to">To:<b>MOM</b>or current resident</span><span class="bar">NOT JUNK MAIL! (WELL, KIND OF)</span></button>
+  <button id="mail" aria-label="Open the flyer addressed to Mom"><span class="from">The Roberts Family<br>Portrait Event</span><span class="stamp"><img src="stamp.webp" alt="Canada 45 cent maple leaf stamp"><svg viewBox="0 0 160 76" fill="none" stroke="#1b1b22" stroke-width="2.6" aria-label="Postmark: paid by Drew, Dec 25"><circle cx="38" cy="38" r="35"/><path d="M76 16q11-7 22 0t22 0 22 0 22 0M78 30q11-7 22 0t22 0 22 0 22 0M78 44q11-7 22 0t22 0 22 0 22 0M76 58q11-7 22 0t22 0 22 0 22 0"/><g fill="#1b1b22" stroke="none" font-family="Archivo,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="38" y="28" font-size="13">PAID BY</text><text x="38" y="46" font-size="19">DREW</text><text x="38" y="60" font-size="12">DEC 25</text></g></svg></span><span class="sale">OPEN<i>me, Mom!</i></span><span class="to">To:<b>MOM</b>or current resident</span><span class="bar">NOT JUNK MAIL! (WELL, KIND OF)</span></button>
  </div>
  <button class="h" data-p="next" style="left:5%;top:10%;width:90%;height:24%" aria-label="Say cheese"></button>
  <button class="h" data-p="port" style="left:1%;top:35%;width:57%;height:48%" aria-label="The studio portrait"></button>

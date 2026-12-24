@@ -85,11 +85,12 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,1.5,.5,1)}@keyframes pop{from{tra
 .cou p{margin:12px 0 0;color:var(--b);font-size:18px}
 .cou .mc{font:400 clamp(27px,7.6vw,38px)/1.1 'Kaushan Script',cursive;color:var(--k);margin-top:16px}
 .x{display:block;margin:20px auto 0;height:48px;padding:0 24px;background:#fff;border:3px solid var(--k);font-weight:900;font-size:18px}
+#pf{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 42%,#fff 0 38%,#f3f8ff 62%,#cfe0ff 100%)}#pf.on{animation:pf 1.75s linear both}@keyframes pf{0%{opacity:0}2%{opacity:.4}8%,27%{opacity:0}29%,36%{opacity:1}52%{opacity:.6}72%{opacity:.2}100%{opacity:0}}
 #fl{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}#fl.on{animation:f .8s ease-out}@keyframes f{0%,15%{opacity:1}100%{opacity:0}}
 </style>
 <dialog id="pp"><div id="pb"></div><button class="x">Back to the flyer</button></dialog>
 <dialog id="cp"><div class="cou"><div><h2>GOOD FOR ONE FAMILY PORTRAIT</h2><p>All of us. 90s clothes. One bad backdrop.</p><p style="margin-top:4px">Unlike Sears, never expires.<br>Just text Drew.</p><p class="mc">Merry Christmas, Mom!<br>Love, Drew and Gemmy</p></div></div><button class="x">Back to the flyer</button></dialog>
-<div id="fl"></div>
+<div id="fl"></div><div id="pf"></div>
 <script>{
 const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms)),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const photo=(s,a,h,p)=>`<div class="pr"><img src="${s}" alt="${a}"><h2>${h}</h2><p>${p}</p></div>`,box=(h,p)=>`<div class="bx"><h2>${h}</h2>${p.map(t=>`<p>${t}</p>`).join('')}</div>`;
@@ -101,8 +102,9 @@ dress:box('NOW WITH MORE DENIM!',['Turtlenecks, overalls, big hair. If it itches
 fine:box('THE FINE PRINT*',['*No pets in the studio. Peaches is not a pet, Peaches is talent. Herb is also coming, nobody tell Tori.','Les (yes you, Leslie) pays a late fee whether he\'s late or not. If he won\'t behave, we crop him.','Ecem is in the girls\' pics. Not up for debate.','Adele just has to show up. 0 stress, guaranteed. Any stress found is Drew\'s.','Sulking not guaranteed, but highly likely (see small photo).','Wear a turtleneck, just not a green one. Questions? Don\'t call Sears, they won\'t pick up.'])};
 let ac,busy=0,cut=0;
 function noise(list){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();for(const[o,l,v,hz]of list){const b=ac.createBuffer(1,ac.sampleRate*l,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();q.type='bandpass';q.frequency.value=hz;g.gain.value=v;s.buffer=b;s.connect(q).connect(g).connect(ac.destination);s.start(ac.currentTime+o)}}catch(e){}}
+function whine(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const n=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(1800,n);o.frequency.exponentialRampToValueAtTime(7200,n+.48);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(.05,n+.1);g.gain.linearRampToValueAtTime(.0001,n+.5);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.52)}catch(e){}}
 const hint=()=>{$('hint').innerHTML='<button>'+(cut?'See my coupon':'Cut out the coupon')+'</button>';$('hint').firstChild.onclick=coupon};
-$('m').onclick=async()=>{if(busy||$('m').className!='fold')return;busy=1;noise([[0,.35,.5,2600],[.4,.3,.35,1800],[.85,.15,.5,900]]);$('m').className='open';$('mail').tabIndex=-1;$('hint').innerHTML='<span>Tap anything on it.</span>';await wait(still?50:1150);$('mail').hidden=true;$('m').className='open flat';busy=0;await wait(1900);hint()};
+$('m').onclick=async()=>{if(busy||$('m').className!='fold')return;busy=1;if(!still){whine();$('pf').className='on'}noise([[.49,.05,1,2800],[.53,.09,.8,900],[.72,.5,.22,1500],[.6,.35,.5,2600],[1,.3,.35,1800],[1.4,.15,.5,900]]);if(!still)await wait(520);$('m').className='open';$('mail').tabIndex=-1;$('hint').innerHTML='<span>Tap anything on it.</span>';await wait(still?50:1150);$('mail').hidden=true;$('m').className='open flat';busy=0;await wait(1900);hint()};
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(busy)return;const k=b.dataset.p;if(k!='fine'&&k!='dress'){noise([[0,.04,.9,3000],[.09,.05,.7,1500]]);$('fl').className='';void $('fl').offsetWidth;$('fl').className='on'}else noise([[0,.2,.3,2400]]);$('pb').innerHTML=P[k];$('pp').showModal()});
 async function coupon(){if(busy)return;if(!cut){busy=1;if(!still){$('sc').className='on';noise([0,1,2,3,4,5,6].map(i=>[i*.29,.16,.5,4200]));await wait(2150);$('sc').className=''}$('strip').className='h off';noise([[0,.3,.4,2200]]);await wait(still?0:600);cut=1;busy=0;hint()}$('cp').showModal()}
 $('strip').onclick=coupon;

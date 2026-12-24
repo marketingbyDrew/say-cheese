@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roberts Family Portrait Event</title>
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:ital,wdth,wght@0,62..100,400..900;1,62..100,400..900&family=Kaushan+Script&display=swap">
+<style>
+:root{color-scheme:light;--y:#efcb12;--b:#263f9c;--r:#c9202b;--k:#17171c;--w:#f6f1e2;--W:min(100vw - 16px,(100svh - 104px)*.7727,680px)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:#2f4469 url(tile.jpg) 50% 0/520px;font:700 17px/1.3 Archivo,Arial,sans-serif;font-stretch:85%;color:var(--k);overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px dashed #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:12px;padding:8px 0;overflow:hidden}
+#stage{width:var(--W);aspect-ratio:1360/1760;perspective:1500px}
+#paper{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.5,0,.2,1);filter:none}
+.fold #paper{transform:translateY(25%) rotate(-3deg)}
+.half{position:absolute;left:0;width:100%;height:50%;background:url(fly.jpg) 0 0/100% 200%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#top{top:0;box-shadow:0 12px 30px #0008}
+#flap{position:absolute;left:0;top:50%;width:100%;height:50%;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
+.fold #flap{transform:rotateX(179.9deg)}
+#flap .half{top:0;height:100%;background-position:0 100%;box-shadow:0 16px 30px #0008}
+#mail{position:absolute;inset:0;transform:rotateX(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--y);display:block;width:100%;text-align:left;overflow:hidden;container-type:inline-size}
+#mail::after{content:"";position:absolute;inset:0;background:url(wear.webp) 50% 0/100% 200%;pointer-events:none}
+#mail>*{position:absolute}
+.from{left:5cqw;top:4.5cqw;color:var(--b);font-weight:800;font-size:4.2cqw;line-height:1.05}
+.stamp{right:5cqw;top:4.5cqw;border:.5cqw solid var(--k);padding:1.4cqw 2cqw;text-align:center;font-size:2.9cqw;line-height:1.15}
+.sale{left:4cqw;top:17cqw;font:400 17.5cqw/.8 'Alfa Slab One',serif;color:var(--b);-webkit-text-stroke:1.6cqw var(--k);paint-order:stroke fill;letter-spacing:-.02em}
+.sale i{display:block;font:400 9.5cqw/1 'Kaushan Script',cursive;color:#fff;-webkit-text-stroke:1.3cqw var(--k);transform:rotate(-5deg);margin:0 0 0 6cqw;letter-spacing:0}
+.to{right:5cqw;bottom:14.5cqw;width:34cqw;background:var(--w);border:.5cqw solid var(--k);padding:2.2cqw 2.6cqw;font-size:3.5cqw;line-height:1.2;transform:rotate(1.5deg)}
+.to b{display:block;font:400 9cqw/1 'Alfa Slab One',serif}
+.bar{left:0;right:0;bottom:0;background:var(--b);color:var(--y);font-weight:900;font-size:5cqw;line-height:1;padding:2.6cqw 5cqw 3cqw;text-align:center}
+#hint{margin:0;height:58px;display:grid;place-items:center;color:#fff;font-size:18px;text-align:center}
+#hint button{background:var(--r);color:#fff;border:3px solid var(--k);font-weight:900;font-size:22px;padding:0 26px;height:56px;box-shadow:4px 4px 0 var(--k)}
+#hint button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--k)}
+.h{position:absolute}.open .h:not(#strip){transition:visibility 0s 1.15s}.fold .h{pointer-events:none;visibility:hidden}
+#hole,#strip{left:4.5%;width:91.2%;top:68.4%;height:11%}
+#hole{position:absolute;background:#22314d url(tile.jpg) 50%/520px;box-shadow:inset 0 3px 7px #000a}
+#strip{position:absolute;overflow:hidden;transition:transform .7s cubic-bezier(.4,0,.6,1),opacity .3s .45s}
+#strip img{position:absolute;width:109.65%;left:-4.93%;top:-1535%;max-width:none}
+#strip.off{transform:translateY(-240%) rotate(-8deg) scale(1.15);opacity:0;pointer-events:none}
+#sc{position:absolute;width:34px;height:34px;margin:-17px;z-index:3;visibility:hidden;left:4.5%;top:68.4%}
+#sc.on{visibility:visible;animation:cut 2.1s linear both}
+#sc .a{transform-origin:20px 17px;animation:s .22s infinite alternate}#sc .z{transform-origin:20px 17px;animation:s2 .22s infinite alternate}
+@keyframes s{to{transform:rotate(17deg)}}@keyframes s2{to{transform:rotate(-17deg)}}
+@keyframes cut{0%{left:4.5%;top:68.4%;transform:none}43%{left:95.7%;top:68.4%;transform:none}44%{transform:rotate(90deg)}49%{left:95.7%;top:79.4%;transform:rotate(90deg)}50%{transform:rotate(180deg)}94%{left:4.5%;top:79.4%;transform:rotate(180deg)}95%{transform:rotate(270deg)}100%{left:4.5%;top:68.4%;transform:rotate(270deg)}}
+.open #inset{animation:wig 5s 2s infinite}@keyframes wig{0%,8%,100%{transform:none}2%,6%{transform:rotate(-3deg)}4%{transform:rotate(3deg)}}
+#inset{overflow:hidden}#inset img{position:absolute;width:411%;left:-18.9%;top:-374%;max-width:none}
+</style>
+<main id="m" class="fold">
+<div id="stage"><div id="paper">
+ <div class="half" id="top"></div>
+ <div id="flap"><div class="half"></div>
+  <div id="hole"></div>
+  <button class="h" id="strip" aria-label="Cut out the coupon"><img src="fly.jpg" alt=""></button>
+  <div id="sc"><svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="#17171c" stroke-width="3"><g class="a"><path d="M33 17 20 17 10 23" stroke="#fff" stroke-width="6"/><path d="M33 17 20 17 10 23"/><circle cx="6" cy="25" r="4.5" stroke="#c9202b"/></g><g class="z"><path d="M33 17 20 17 10 11"/><circle cx="6" cy="9" r="4.5" stroke="#c9202b"/></g></svg></div>
+  <button id="mail" aria-label="Open the flyer addressed to Mom"><span class="from">The Roberts Family<br>Portrait Event</span><span class="stamp">POSTAGE<br>PAID BY<br>DREW</span><span class="sale">OPEN<i>me, Mom!</i></span><span class="to">To:<b>MOM</b>or current resident</span><span class="bar">NOT JUNK MAIL! (WELL, KIND OF)</span></button>
+ </div>
+ <button class="h" data-p="next" style="left:5%;top:10%;width:90%;height:24%" aria-label="Say cheese"></button>
+ <button class="h" data-p="port" style="left:1%;top:35%;width:57%;height:48%" aria-label="The studio portrait"></button>
+ <button class="h" data-p="dress" style="left:61.6%;top:54.8%;width:33.8%;height:28.5%" aria-label="Sears closed, so we're doing it ourselves"></button>
+ <button class="h" id="inset" data-p="sulk" style="left:4.6%;top:65.45%;width:24.3%;height:17.5%" aria-label="Retakes likely"><img src="fly.jpg" alt=""></button>
+ <button class="h" data-p="fine" style="left:0;top:90%;width:100%;height:10%" aria-label="The fine print"></button>
+</div></div>
+<div id="hint"><span>You've got mail. Tap to open.</span></div>
+</main>
+
+<style>
+dialog{border:0;padding:0;margin:auto;background:none;width:min(92vw,440px);max-width:none;max-height:94svh;overflow:visible;color:var(--k)}
+dialog::backdrop{background:#0b1222cc}
+dialog[open]{animation:pop .3s cubic-bezier(.2,1.5,.5,1)}@keyframes pop{from{transform:scale(.4) rotate(-9deg)}}
+.pr{background:var(--w);padding:10px;transform:rotate(-1.5deg);box-shadow:0 14px 34px #000a}
+.pr img{display:block;width:100%;aspect-ratio:4/5;max-height:62svh;object-fit:cover}
+.pr h2{margin:0;background:var(--r);color:#fff;font-weight:900;font-size:27px;line-height:1;font-stretch:72%;padding:10px;text-align:center;text-transform:uppercase}
+.pr p,.cou p,.bx p{text-wrap:balance}.pr p{margin:10px 4px 2px;font-size:18px;text-align:center}
+.bx{background:var(--b);color:#fff;border:4px solid var(--k);padding:18px;max-height:86svh;overflow:auto}
+.bx h2{margin:0 0 8px;color:var(--y);font-weight:900;font-size:32px;line-height:1;font-stretch:72%}
+.bx p{margin:0 0 9px;font-size:18px;font-weight:600}
+#cp{width:min(94vw,520px)}
+.cou{position:relative;background:var(--y);padding:14px;transform:rotate(1.5deg);box-shadow:0 14px 34px #000a;text-align:center}
+.cou::after{content:"";position:absolute;inset:0;background:url(wear.webp) 50% 100%/160%;pointer-events:none}
+.cou>div{border:4px dashed var(--b);padding:18px 12px 14px}
+.cou h2{margin:0;color:var(--r);font-weight:900;font-size:clamp(38px,11.5vw,62px);line-height:.9;font-stretch:68%}
+.cou p{margin:12px 0 0;color:var(--b);font-size:18px}
+.cou .mc{font:400 clamp(27px,7.6vw,38px)/1.1 'Kaushan Script',cursive;color:var(--k);margin-top:16px}
+.x{display:block;margin:20px auto 0;height:48px;padding:0 24px;background:#fff;border:3px solid var(--k);font-weight:900;font-size:18px}
+#fl{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}#fl.on{animation:f .8s ease-out}@keyframes f{0%,15%{opacity:1}100%{opacity:0}}
+</style>
+<dialog id="pp"><div id="pb"></div><button class="x">Back to the flyer</button></dialog>
+<dialog id="cp"><div class="cou"><div><h2>GOOD FOR ONE FAMILY PORTRAIT</h2><p>All of us. 90s clothes. One bad backdrop.</p><p style="margin-top:4px">Unlike Sears, never expires.<br>Just text Drew.</p><p class="mc">Merry Christmas, Mom!<br>Love, Drew and Gemmy</p></div></div><button class="x">Back to the flyer</button></dialog>
+<div id="fl"></div>
+<script>{
+const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms)),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const photo=(s,a,h,p)=>`<div class="pr"><img src="${s}" alt="${a}"><h2>${h}</h2><p>${p}</p></div>`,box=(h,p)=>`<div class="bx"><h2>${h}</h2>${p.map(t=>`<p>${t}</p>`).join('')}</div>`;
+const P={
+port:photo('p2.jpg','Two kids smiling in a studio portrait','Nailed it!','Then we never did it again.'),
+sulk:photo('p1.jpg','Two kids on a front step, one sulking','Retakes likely!','One smile out of two. Still our average.'),
+next:photo('p3.jpg','An empty studio backdrop','Your family here!','We never got one with everybody. Fixing that.'),
+dress:box('NOW WITH MORE DENIM!',['Turtlenecks, overalls, big hair. If it itches, wear it.','Just not green. It\'s a green screen.']),
+fine:box('THE FINE PRINT*',['*No pets in the studio. Peaches is not a pet, Peaches is talent. Herb is also coming, nobody tell Tori.','Les (yes you, Leslie) pays a late fee whether he\'s late or not. If he won\'t behave, we crop him.','Ecem is in the girls\' pics. Not up for debate.','Adele just has to show up. 0 stress, guaranteed. Any stress found is Drew\'s.','Sulking not guaranteed, but highly likely (see small photo).','Wear a turtleneck, just not a green one. Questions? Don\'t call Sears, they won\'t pick up.'])};
+let ac,busy=0,cut=0;
+function noise(list){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();for(const[o,l,v,hz]of list){const b=ac.createBuffer(1,ac.sampleRate*l,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();q.type='bandpass';q.frequency.value=hz;g.gain.value=v;s.buffer=b;s.connect(q).connect(g).connect(ac.destination);s.start(ac.currentTime+o)}}catch(e){}}
+const hint=()=>{$('hint').innerHTML='<button>'+(cut?'See my coupon':'Cut out the coupon')+'</button>';$('hint').firstChild.onclick=coupon};
+$('mail').onclick=async()=>{if(busy)return;busy=1;noise([[0,.35,.5,2600],[.4,.3,.35,1800],[.85,.15,.5,900]]);$('m').className='open';$('mail').tabIndex=-1;$('hint').innerHTML='<span>Tap anything on it.</span>';await wait(still?50:1150);$('mail').hidden=true;busy=0;await wait(1900);hint()};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(busy)return;const k=b.dataset.p;if(k!='fine'&&k!='dress'){noise([[0,.04,.9,3000],[.09,.05,.7,1500]]);$('fl').className='';void $('fl').offsetWidth;$('fl').className='on'}else noise([[0,.2,.3,2400]]);$('pb').innerHTML=P[k];$('pp').showModal()});
+async function coupon(){if(busy)return;if(!cut){busy=1;if(!still){$('sc').className='on';noise([0,1,2,3,4,5,6].map(i=>[i*.29,.16,.5,4200]));await wait(2150);$('sc').className=''}$('strip').className='h off';noise([[0,.3,.4,2200]]);await wait(still?0:600);cut=1;busy=0;hint()}$('cp').showModal()}
+$('strip').onclick=coupon;$('hole').onclick=coupon;
+for(const d of[$('pp'),$('cp')]){d.querySelector('.x').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}}
+for(const f of['p1.jpg','p2.jpg','p3.jpg'])new Image().src=f;
+}</script></body></html>

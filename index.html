@@ -34,7 +34,7 @@ main{min-height:100svh;display:grid;place-content:center;justify-items:center;ga
 #hint{margin:0;height:58px;display:grid;place-items:center;color:#fff;font-size:18px;text-align:center}
 #hint button{background:var(--r);color:#fff;border:3px solid var(--k);font-weight:900;font-size:22px;padding:0 26px;height:56px;box-shadow:4px 4px 0 var(--k)}
 #hint button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--k)}
-.h{position:absolute}.open .h:not(#strip){transition:visibility 0s 1.15s}.fold .h{pointer-events:none;visibility:hidden}
+.half,#flap,#hole{pointer-events:none}.h,#mail{pointer-events:auto}.fold{cursor:pointer}.flat #paper,.flat #flap{transform-style:flat}.h{position:absolute}.open .h:not(#strip){transition:visibility 0s 1.15s}.fold .h{pointer-events:none;visibility:hidden}
 #hole,#strip{left:4.5%;width:91.2%;top:68.4%;height:11%}
 #hole{position:absolute;background:#22314d url(tile.jpg) 50%/520px;box-shadow:inset 0 3px 7px #000a}
 #strip{position:absolute;overflow:hidden;transition:transform .7s cubic-bezier(.4,0,.6,1),opacity .3s .45s}
@@ -102,10 +102,10 @@ fine:box('THE FINE PRINT*',['*No pets in the studio. Peaches is not a pet, Peach
 let ac,busy=0,cut=0;
 function noise(list){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();for(const[o,l,v,hz]of list){const b=ac.createBuffer(1,ac.sampleRate*l,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();q.type='bandpass';q.frequency.value=hz;g.gain.value=v;s.buffer=b;s.connect(q).connect(g).connect(ac.destination);s.start(ac.currentTime+o)}}catch(e){}}
 const hint=()=>{$('hint').innerHTML='<button>'+(cut?'See my coupon':'Cut out the coupon')+'</button>';$('hint').firstChild.onclick=coupon};
-$('mail').onclick=async()=>{if(busy)return;busy=1;noise([[0,.35,.5,2600],[.4,.3,.35,1800],[.85,.15,.5,900]]);$('m').className='open';$('mail').tabIndex=-1;$('hint').innerHTML='<span>Tap anything on it.</span>';await wait(still?50:1150);$('mail').hidden=true;busy=0;await wait(1900);hint()};
+$('m').onclick=async()=>{if(busy||$('m').className!='fold')return;busy=1;noise([[0,.35,.5,2600],[.4,.3,.35,1800],[.85,.15,.5,900]]);$('m').className='open';$('mail').tabIndex=-1;$('hint').innerHTML='<span>Tap anything on it.</span>';await wait(still?50:1150);$('mail').hidden=true;$('m').className='open flat';busy=0;await wait(1900);hint()};
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(busy)return;const k=b.dataset.p;if(k!='fine'&&k!='dress'){noise([[0,.04,.9,3000],[.09,.05,.7,1500]]);$('fl').className='';void $('fl').offsetWidth;$('fl').className='on'}else noise([[0,.2,.3,2400]]);$('pb').innerHTML=P[k];$('pp').showModal()});
 async function coupon(){if(busy)return;if(!cut){busy=1;if(!still){$('sc').className='on';noise([0,1,2,3,4,5,6].map(i=>[i*.29,.16,.5,4200]));await wait(2150);$('sc').className=''}$('strip').className='h off';noise([[0,.3,.4,2200]]);await wait(still?0:600);cut=1;busy=0;hint()}$('cp').showModal()}
-$('strip').onclick=coupon;$('hole').onclick=coupon;
+$('strip').onclick=coupon;
 for(const d of[$('pp'),$('cp')]){d.querySelector('.x').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}}
 for(const f of['p1.jpg','p2.jpg','p3.jpg'])new Image().src=f;
 }</script></body></html>
